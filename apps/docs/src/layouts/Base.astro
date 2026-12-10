@@ -1,51 +1,20 @@
 ---
-import { getMenu, getSiteSettings } from "emdash";
-import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
-import { createPublicPageContext } from "emdash/page";
-
 import "../styles/global.css";
 
 interface Props {
   title: string;
   description?: string | null;
   canonical?: string | null;
-  image?: string | null;
-  type?: "website" | "article";
-  content?: { collection: string; id: string; slug?: string | null };
 }
 
 const {
   title,
   description,
   canonical,
-  image,
-  type = "website",
-  content,
 } = Astro.props;
 
-const [settings, menu] = await Promise.all([
-  getSiteSettings(),
-  getMenu("primary"),
-]);
-
-const siteTitle = settings.title || "XSI Docs";
+const siteTitle = "XSI";
 const fullTitle = title === siteTitle ? title : `${title} — ${siteTitle}`;
-const menuItems = menu?.items ?? [];
-const isLoggedIn = !!Astro.locals.user;
-
-const pageCtx = createPublicPageContext({
-  Astro,
-  kind: content ? "content" : "custom",
-  pageType: type,
-  title: fullTitle,
-  pageTitle: title,
-  description,
-  canonical,
-  image,
-  content,
-  siteName: siteTitle,
-  siteUrl: Astro.url.origin,
-});
 
 const trailingSlash = /\/$/;
 const currentPath = Astro.url.pathname.replace(trailingSlash, "") || "/";
@@ -78,10 +47,8 @@ const year = new Date().getFullYear();
     {description && <meta name="description" content={description} />}
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <EmDashHead page={pageCtx} />
   </head>
   <body>
-    <EmDashBodyStart page={pageCtx} />
     <a href="#main" class="skip-link">Skip to content</a>
 
     <header class="site-header">
@@ -91,32 +58,13 @@ const year = new Date().getFullYear();
           <span class="brand__name">{siteTitle}</span>
         </a>
 
-        {
-          menuItems.length > 0 && (
-            <nav class="site-nav" aria-label="Main">
-              <ul>
-                {menuItems.map((item) => (
-                  <li>
-                    <a
-                      href={item.url}
-                      target={item.target}
-                      rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
-                      aria-current={navCurrent(item.url)}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )
-        }
-
-        {
-          isLoggedIn && (
-            <a href="/_emdash/admin" class="admin-link">Admin</a>
-          )
-        }
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="/blog" aria-current={navCurrent("/blog")}>Blog</a></li>
+            <li><a href="/guides" aria-current={navCurrent("/guides")}>Guides</a></li>
+            <li><a href="/reference" aria-current={navCurrent("/reference")}>Reference</a></li>
+          </ul>
+        </nav>
       </div>
     </header>
 
@@ -128,13 +76,9 @@ const year = new Date().getFullYear();
       <div class="frame site-footer__inner">
         <p>
           {`© ${year} ${siteTitle}.`} Built with{" "}
-          <a href="https://astro.build">Astro</a> and{" "}
-          <a href="https://emdashcms.com">EmDash</a>.
+          <a href="https://astro.build">Astro</a> and Markdown.
         </p>
-        <a href="/_emdash/admin" class="site-footer__admin">Manage content</a>
       </div>
     </footer>
-
-    <EmDashBodyEnd page={pageCtx} />
   </body>
 </html>

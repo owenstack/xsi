@@ -1,6 +1,5 @@
 ---
-import { decodeSlug, getEmDashEntry } from "emdash";
-import { PortableText } from "emdash/ui";
+import { getCollection, render } from "astro:content";
 
 import { isSection, SECTIONS } from "../../lib/sections";
 import Docs from "../../layouts/Docs.astro";
@@ -8,12 +7,12 @@ import Docs from "../../layouts/Docs.astro";
 const { section, slug: rawSlug } = Astro.params;
 if (!isSection(section)) return Astro.rewrite("/404");
 
-const slug = decodeSlug(rawSlug);
-if (!slug) return Astro.rewrite("/404");
-
-const { entry: doc, error } = await getEmDashEntry(section, slug);
-if (error) throw error;
+const slug = rawSlug;
+const doc = (await getCollection(section, ({ id, data }) =>
+  id === slug && (import.meta.env.DEV || !data.draft),
+))[0];
 if (!doc) return Astro.rewrite("/404");
+const { Content } = await render(doc);
 
 const meta = SECTIONS[section];
 ---
@@ -21,21 +20,20 @@ const meta = SECTIONS[section];
 <Docs
   title={doc.data.title}
   description={doc.data.description}
-  content={{ collection: section, id: doc.data.id, slug }}
 >
   <article class="doc">
     <header class="doc-header">
-      <p class="eyebrow">{meta.label}</p>
-      <h1 {...doc.edit.title}>{doc.data.title}</h1>
+      <p class="eyebrow">{meta.label}{section === "blog" && doc.data.pubDate && ` · ${doc.data.pubDate.toLocaleDateString()}`}</p>
+      <h1>{doc.data.title}</h1>
       {doc.data.description && (
-        <p class="doc-header__lead" {...doc.edit.description}>
+        <p class="doc-header__lead">
           {doc.data.description}
         </p>
       )}
     </header>
 
-    <div class="prose" {...doc.edit.content}>
-      <PortableText value={doc.data.content} />
+    <div class="prose">
+      <Content />
     </div>
 
     <footer class="doc-footer">

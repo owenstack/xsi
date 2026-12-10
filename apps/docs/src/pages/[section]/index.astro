@@ -12,7 +12,7 @@ const entries = await getSectionEntries(section);
 
 <Docs title={meta.label} description={meta.description}>
   <header class="page-heading">
-    <p class="eyebrow">Documentation</p>
+      <p class="eyebrow">XSI</p>
     <h1>{meta.label}</h1>
     <p class="page-heading__lead">{meta.description}</p>
   </header>
@@ -21,9 +21,7 @@ const entries = await getSectionEntries(section);
     entries.length === 0 ? (
       <p class="empty-state">
         Nothing here yet.{" "}
-        <a href={`/_emdash/admin/content/${section}/new`}>
-          Create the first entry
-        </a>.
+        Add a Markdown file in <code>src/content/{section}/</code> to publish the first entry.
       </p>
     ) : (
       <ul class="docs-list">

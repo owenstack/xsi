@@ -55,7 +55,8 @@ export const server = Cloudflare.Worker("server", {
     DB: db,
     CORS_ORIGIN: Config.String("CORS_ORIGIN"),
     BETTER_AUTH_SECRET: Config.Redacted("BETTER_AUTH_SECRET"),
-    BETTER_AUTH_URL: Cloudflare.Worker.URL,
+    BETTER_AUTH_URL: Config.String("BETTER_AUTH_URL"),
+    RESEND_API_KEY: Config.Redacted("RESEND_API_KEY"),
     ...observabilityBindings,
   },
   dev: {
@@ -74,6 +75,12 @@ export default Alchemy.Stack(
   Effect.gen(function* () {
     const observabilityResources = yield* observability;
     const serverWorker = yield* server;
+    const docsWorker = yield* Cloudflare.Website.Astro("docs", {
+      rootDir: "../../apps/docs",
+      dev: {
+        port: 3002,
+      },
+    });
     const webWorker = yield* Cloudflare.Website.Vite("web", {
       rootDir: "../../apps/web",
       assets: {
@@ -81,7 +88,7 @@ export default Alchemy.Stack(
         notFoundHandling: "single-page-application",
       },
       env: {
-        VITE_SERVER_URL: serverWorker.url.as<string>(),
+        VITE_SERVER_URL: Config.String("BETTER_AUTH_URL"),
       },
       dev: {
         port: 3001,
@@ -91,6 +98,7 @@ export default Alchemy.Stack(
     return {
       web: webWorker.url,
       server: serverWorker.url,
+      docs: docsWorker.url,
       axiomDataset: observabilityResources.dataset.name,
     };
   }),

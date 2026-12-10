@@ -1,0 +1,2 @@
+-- Schema checkpoint only. The organization tables and session column were
+-- already added by 20261210170000_organization_plugin/migration.sql.

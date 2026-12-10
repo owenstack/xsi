@@ -6,17 +6,18 @@ import Base from "./Base.astro";
 interface Props {
   title: string;
   description?: string | null;
-  content?: { collection: string; id: string; slug?: string | null };
 }
 
-const { title, description, content } = Astro.props;
+const { title, description } = Astro.props;
 
-const [guides, reference] = await Promise.all([
+const [blog, guides, reference] = await Promise.all([
+  getSectionEntries("blog"),
   getSectionEntries("guides"),
   getSectionEntries("reference"),
 ]);
 
 const groups = [
+  { section: "blog" as const, label: SECTIONS.blog.label, entries: blog },
   {
     section: "guides" as const,
     label: SECTIONS.guides.label,
@@ -36,8 +37,6 @@ const isActive = (href: string) => pathname === href;
 <Base
   title={title}
   description={description}
-  type={content ? "article" : "website"}
-  content={content}
 >
   <div class="frame docs-shell">
     <aside class="docs-sidebar">

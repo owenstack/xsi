@@ -92,7 +92,7 @@ Run standalone Node/Bun tools that use Varlock from the owning app directory so 
 
 ### Alchemy
 
-- Target: web on Cloudflare + server on Cloudflare + Axiom observability
+- Target: web on Cloudflare + server on Cloudflare + docs (Astro/EmDash) on Cloudflare + Axiom observability
 - Configure provider accounts: `cd packages/infra && bunx alchemy profile edit`
 - Dev: bun run dev
 - Deploy: bun run deploy
@@ -107,6 +107,8 @@ cd packages/infra && bunx alchemy deploy --stage production
 ```
 
 Alchemy creates a stage-specific Axiom dataset and a least-privilege ingest token. `dev` injects the credentials into the observed apps without writing the token to an env file.
+
+The docs site is built by Alchemy with the Cloudflare adapter and deployed as a Worker, backed by its own D1 database and R2 bucket for media. On the first deploy the database is empty: open `/_emdash/admin` on the deployed docs URL to run the EmDash setup wizard, or apply the seed with `bun run seed` from `apps/docs` against a local database.
 
 ### Production origins
 
