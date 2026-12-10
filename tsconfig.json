@@ -1,0 +1,3 @@
+{
+  "extends": "@xsi/config/tsconfig.base.json"
+}

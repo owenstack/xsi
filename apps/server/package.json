@@ -1,0 +1,32 @@
+{
+  "name": "server",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "tsc -b ../../packages/api && tsdown",
+    "check-types": "tsc -b ../../packages/api && tsc --noEmit",
+    "compile": "bun build --compile --no-compile-autoload-dotenv --minify --sourcemap --bytecode ./src/index.ts --outfile server",
+    "env:generate": "varlock codegen"
+  },
+  "dependencies": {
+    "@orpc/openapi": "catalog:",
+    "@orpc/server": "catalog:",
+    "@orpc/zod": "catalog:",
+    "@xsi/api": "workspace:*",
+    "@xsi/auth": "workspace:*",
+    "@xsi/db": "workspace:*",
+    "better-auth": "catalog:",
+    "evlog": "^2.39.0",
+    "hono": "^5.0.0",
+    "varlock": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "catalog:",
+    "@types/node": "catalog:",
+    "@xsi/config": "workspace:*",
+    "@xsi/infra": "workspace:*",
+    "tsdown": "^0.23.7",
+    "typescript": "catalog:"
+  }
+}
