@@ -1,0 +1,194 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "XSI Docs",
+    "description": "Guides and reference documentation for XSI.",
+    "author": "XSI"
+  },
+  "settings": {
+    "title": "XSI Docs",
+    "tagline": "Guides and reference for building with XSI."
+  },
+  "collections": [
+    {
+      "slug": "guides",
+      "label": "Guides",
+      "labelSingular": "Guide",
+      "supports": ["drafts", "revisions", "preview", "search", "seo"],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "order",
+          "label": "Order",
+          "type": "integer",
+          "defaultValue": 0,
+          "indexed": true
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        }
+      ]
+    },
+    {
+      "slug": "reference",
+      "label": "Reference",
+      "labelSingular": "Reference page",
+      "supports": ["drafts", "revisions", "preview", "search", "seo"],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "order",
+          "label": "Order",
+          "type": "integer",
+          "defaultValue": 0,
+          "indexed": true
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "name": "primary",
+      "label": "Primary Navigation",
+      "items": [
+        { "type": "custom", "label": "Home", "url": "/" },
+        { "type": "custom", "label": "Guides", "url": "/guides" },
+        { "type": "custom", "label": "Reference", "url": "/reference" }
+      ]
+    }
+  ],
+  "content": {
+    "guides": [
+      {
+        "id": "guide-example",
+        "slug": "example",
+        "status": "published",
+        "data": {
+          "title": "Example Guide",
+          "description": "A guide in the XSI docs site.",
+          "order": 1,
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Guides lead a user through a specific task they want to accomplish, often with a sequence of steps. Writing a good guide requires thinking about what your users are trying to do."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [{ "_type": "span", "text": "Further reading" }]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link-how-to",
+                  "href": "https://diataxis.fr/how-to-guides/"
+                }
+              ],
+              "children": [
+                { "_type": "span", "text": "Read " },
+                {
+                  "_type": "span",
+                  "text": "about how-to guides",
+                  "marks": ["link-how-to"]
+                },
+                { "_type": "span", "text": " in the Diátaxis framework." }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "reference": [
+      {
+        "id": "reference-example",
+        "slug": "example",
+        "status": "published",
+        "data": {
+          "title": "Example Reference",
+          "description": "A reference page in the XSI docs site.",
+          "order": 1,
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Reference pages are ideal for outlining how things work in terse and clear terms. Less concerned with telling a story or addressing a specific use case, they should give a comprehensive outline of what you're documenting."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [{ "_type": "span", "text": "Further reading" }]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link-reference",
+                  "href": "https://diataxis.fr/reference/"
+                }
+              ],
+              "children": [
+                { "_type": "span", "text": "Read " },
+                {
+                  "_type": "span",
+                  "text": "about reference",
+                  "marks": ["link-reference"]
+                },
+                { "_type": "span", "text": " in the Diátaxis framework." }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

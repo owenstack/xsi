@@ -1,0 +1,79 @@
+---
+import { getSectionEntries } from "../lib/content";
+import { SECTIONS, sectionEntryHref } from "../lib/sections";
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  description?: string | null;
+  content?: { collection: string; id: string; slug?: string | null };
+}
+
+const { title, description, content } = Astro.props;
+
+const [guides, reference] = await Promise.all([
+  getSectionEntries("guides"),
+  getSectionEntries("reference"),
+]);
+
+const groups = [
+  {
+    section: "guides" as const,
+    label: SECTIONS.guides.label,
+    entries: guides,
+  },
+  {
+    section: "reference" as const,
+    label: SECTIONS.reference.label,
+    entries: reference,
+  },
+];
+
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) => pathname === href;
+---
+
+<Base
+  title={title}
+  description={description}
+  type={content ? "article" : "website"}
+  content={content}
+>
+  <div class="frame docs-shell">
+    <aside class="docs-sidebar">
+      <nav aria-label="Documentation">
+        {
+          groups.map((group) => (
+            <div class="docs-group">
+              <a
+                href={`/${group.section}`}
+                class="docs-group__title"
+                aria-current={pathname === `/${group.section}` ? "page" : undefined}
+              >
+                {group.label}
+              </a>
+              {group.entries.length > 0 && (
+                <ul class="docs-group__list">
+                  {group.entries.map((entry) => {
+                    const href = sectionEntryHref(group.section, entry.id);
+                    return (
+                      <li>
+                        <a href={href} aria-current={isActive(href) ? "page" : undefined}>
+                          {entry.data.title}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
+          ))
+        }
+      </nav>
+    </aside>
+
+    <div class="docs-main">
+      <slot />
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,73 @@
+---
+import { getSiteSettings } from "emdash";
+
+import { getSectionEntries } from "../lib/content";
+import { SECTIONS, sectionEntryHref } from "../lib/sections";
+import Base from "../layouts/Base.astro";
+
+const [settings, guides, reference] = await Promise.all([
+  getSiteSettings(),
+  getSectionEntries("guides"),
+  getSectionEntries("reference"),
+]);
+
+const siteTitle = settings.title || "XSI Docs";
+const tagline = settings.tagline || "Guides and reference for building with XSI.";
+
+const groups = [
+  { ...SECTIONS.guides, section: "guides" as const, entries: guides },
+  { ...SECTIONS.reference, section: "reference" as const, entries: reference },
+];
+---
+
+<Base title={siteTitle} description={tagline}>
+  <section class="frame hero">
+    <p class="eyebrow">Documentation</p>
+    <h1>{siteTitle}</h1>
+    <p class="hero__lead">{tagline}</p>
+    <div class="hero__actions">
+      <a href="/guides" class="button">Browse guides</a>
+      <a href="/reference" class="button button--ghost">Read the reference</a>
+    </div>
+  </section>
+
+  <div class="frame home-sections">
+    {
+      groups.map((group) => (
+        <section class="home-section">
+          <div class="section-head">
+            <div>
+              <h2>{group.label}</h2>
+              <p>{group.description}</p>
+            </div>
+            <a href={`/${group.section}`} class="arrow-link">
+              View all<span class="sr-only"> {group.label.toLowerCase()}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          {group.entries.length === 0 ? (
+            <p class="empty-state">
+              Nothing here yet.{" "}
+              <a href={`/_emdash/admin/content/${group.section}/new`}>
+                Create the first {group.label.toLowerCase().replace(/s$/, "")}
+              </a>.
+            </p>
+          ) : (
+            <ul class="card-grid">
+              {group.entries.map((entry) => (
+                <li>
+                  <a href={sectionEntryHref(group.section, entry.id)} class="card">
+                    <h3>{entry.data.title}</h3>
+                    {entry.data.description && <p>{entry.data.description}</p>}
+                    <span class="card__more" aria-hidden="true">Read →</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))
+    }
+  </div>
+</Base>

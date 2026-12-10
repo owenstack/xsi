@@ -1,0 +1,49 @@
+---
+import { getSectionEntries } from "../../lib/content";
+import { isSection, SECTIONS, sectionEntryHref } from "../../lib/sections";
+import Docs from "../../layouts/Docs.astro";
+
+const { section } = Astro.params;
+if (!isSection(section)) return Astro.rewrite("/404");
+
+const meta = SECTIONS[section];
+const entries = await getSectionEntries(section);
+---
+
+<Docs title={meta.label} description={meta.description}>
+  <header class="page-heading">
+    <p class="eyebrow">Documentation</p>
+    <h1>{meta.label}</h1>
+    <p class="page-heading__lead">{meta.description}</p>
+  </header>
+
+  {
+    entries.length === 0 ? (
+      <p class="empty-state">
+        Nothing here yet.{" "}
+        <a href={`/_emdash/admin/content/${section}/new`}>
+          Create the first entry
+        </a>.
+      </p>
+    ) : (
+      <ul class="docs-list">
+        {entries.map((entry, index) => (
+          <li>
+            <a href={sectionEntryHref(section, entry.id)}>
+              <span class="docs-list__number" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span class="docs-list__body">
+                <span class="docs-list__title">{entry.data.title}</span>
+                {entry.data.description && (
+                  <span class="docs-list__description">{entry.data.description}</span>
+                )}
+              </span>
+              <span class="docs-list__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Docs>

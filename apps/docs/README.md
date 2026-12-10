@@ -1,49 +1,57 @@
-# Starlight Starter Kit: Basics
+# XSI Docs
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+The documentation site for XSI, built with [Astro](https://astro.build) and
+[EmDash](https://emdashcms.com). Content is stored in a local SQLite database
+and edited in the EmDash admin.
 
-```
-bun create astro@latest -- --template starlight
-```
+## Commands
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+| Command                | Action                                                |
+| :--------------------- | :---------------------------------------------------- |
+| `bun run dev`          | Start the dev server at `http://localhost:4321`       |
+| `bun run build`        | Build the production server to `./dist/`              |
+| `bun run start`        | Run the built server (`node ./dist/server/entry.mjs`) |
+| `bun run seed`         | Apply `seed/seed.json` to the local database          |
+| `bun run emdash types` | Regenerate the EmDash collection types                |
 
-## 🚀 Project Structure
+## First run
 
-Inside of your Astro + Starlight project, you'll see the following folders and files:
+1. Run `bun run dev`.
+2. Open `http://localhost:4321/_emdash/admin` and complete the setup wizard.
+3. Choose sample content during setup, or apply the seed with `bun run seed`.
 
-```
+The runtime applies the seed schema and structure on the first request. Sample
+content from the seed is only loaded when you choose it during setup, hit the
+dev bypass at `/_emdash/api/setup/dev-bypass`, or run `bun run seed`.
+
+## Content model
+
+The site has two EmDash collections:
+
+- **Guides** (`/guides/[slug]`) - task-focused walkthroughs.
+- **Reference** (`/reference/[slug]`) - detailed reference pages.
+
+Edit the content model and sample content in `seed/seed.json`. The seed is only
+applied to an empty database; later schema changes should be made in the EmDash
+admin or with the EmDash schema API.
+
+## Local data
+
+EmDash writes `data.db` and `uploads/` inside this directory. Both are ignored
+by git. Delete them to start over with a fresh database.
+
+## Project structure
+
+```text
 .
 ├── public/
+├── seed/seed.json          # Schema and sample content
 ├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
+│   ├── layouts/            # Base and docs shell layouts
+│   ├── lib/                # Section metadata and content helpers
+│   ├── pages/              # Home, section index, and doc routes
+│   ├── styles/global.css   # Site styles
+│   └── live.config.ts      # EmDash live collection loader
 ├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+└── package.json
 ```
-
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
-
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
-
-Static assets, like favicons, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command               | Action                                           |
-| :-------------------- | :----------------------------------------------- |
-| `bun install`         | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).

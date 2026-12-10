@@ -2,9 +2,15 @@
 dist/
 # generated types
 .astro/
+.emdash/
 
 # dependencies
 node_modules/
+
+# EmDash local data
+data.db
+data.db-*
+uploads/
 
 # logs
 npm-debug.log*

@@ -16,7 +16,7 @@ This project was created with [Better-T-Stack](https://github.com/AmanVarshney01
 - **Authentication** - Better-Auth
 - **Oxlint** - Oxlint + Oxfmt (linting & formatting)
 - **PWA** - Progressive Web App support
-- **Starlight** - Documentation site with Astro
+- **EmDash** - CMS-backed documentation site with Astro
 - **Turborepo** - Optimized monorepo build system
 
 ## Getting Started
@@ -122,7 +122,7 @@ Alchemy creates a stage-specific Axiom dataset and a least-privilege ingest toke
 xsi/
 ├── apps/
 │   ├── web/         # Frontend application (React + TanStack Router)
-│   ├── docs/        # Documentation site (Astro Starlight)
+│   ├── docs/        # Documentation site (Astro + EmDash CMS)
 │   └── server/      # Backend API (Hono, ORPC)
 ├── packages/
 │   ├── ui/          # Shared shadcn/ui components and styles
@@ -142,3 +142,4 @@ xsi/
 - `cd apps/web && bun run generate-pwa-assets`: Generate PWA assets
 - `cd apps/docs && bun run dev`: Start documentation site
 - `cd apps/docs && bun run build`: Build documentation site
+- `cd apps/docs && bun run seed`: Apply the EmDash schema and sample content

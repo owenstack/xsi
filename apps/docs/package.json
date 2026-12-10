@@ -1,17 +1,35 @@
 {
   "name": "docs",
   "version": "0.0.1",
+  "private": true,
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "start": "astro dev",
+    "start": "node ./dist/server/entry.mjs",
     "build": "astro build",
+    "check-types": "astro check",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "emdash": "emdash",
+    "seed": "emdash seed seed/seed.json"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.43.2",
-    "astro": "^7.3.6",
+    "@astrojs/node": "^11.2.0",
+    "@astrojs/react": "^7.1.10",
+    "astro": "^7.5.0",
+    "emdash": "^1.7.1",
+    "react": "catalog:",
+    "react-dom": "catalog:",
     "sharp": "^0.35.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:"
+  },
+  "emdash": {
+    "seed": "seed/seed.json"
   }
 }
