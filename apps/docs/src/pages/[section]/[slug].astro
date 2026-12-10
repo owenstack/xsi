@@ -4,6 +4,10 @@ import { getCollection, render } from "astro:content";
 import { isSection, SECTIONS } from "../../lib/sections";
 import Docs from "../../layouts/Docs.astro";
 
+// These routes resolve and validate their params at request time. Keep them
+// server-rendered even when the build environment defaults to static output.
+export const prerender = false;
+
 const { section, slug: rawSlug } = Astro.params;
 if (!isSection(section)) return Astro.rewrite("/404");
 

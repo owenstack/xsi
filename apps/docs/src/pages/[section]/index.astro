@@ -3,6 +3,8 @@ import { getSectionEntries } from "../../lib/content";
 import { isSection, SECTIONS, sectionEntryHref } from "../../lib/sections";
 import Docs from "../../layouts/Docs.astro";
 
+export const prerender = false;
+
 const { section } = Astro.params;
 if (!isSection(section)) return Astro.rewrite("/404");
 
