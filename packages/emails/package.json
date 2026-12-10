@@ -1,0 +1,23 @@
+{
+  "name": "@xsi/emails",
+  "version": "1.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.tsx"
+  },
+  "scripts": {
+    "build": "email build",
+    "dev": "email dev",
+    "export": "email export"
+  },
+  "dependencies": {
+    "react-email": "6.11.19",
+    "react-dom": "19.2.4",
+    "react": "19.2.4"
+  },
+  "devDependencies": {
+    "@react-email/ui": "6.11.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3"
+  }
+}

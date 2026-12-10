@@ -16,6 +16,7 @@
     "@orpc/zod": "catalog:",
     "@xsi/auth": "workspace:*",
     "@xsi/db": "workspace:*",
+    "@xsi/emails": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {

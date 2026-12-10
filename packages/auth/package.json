@@ -15,7 +15,8 @@
     "@xsi/db": "workspace:*",
     "better-auth": "catalog:",
     "drizzle-orm": "catalog:",
-    "zod": "catalog:"
+    "zod": "catalog:",
+    "@xsi/emails": "workspace:*"
   },
   "devDependencies": {
     "@xsi/config": "workspace:*",
