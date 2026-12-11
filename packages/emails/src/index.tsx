@@ -1,6 +1,6 @@
-import {render} from 'react-email'
-import type {VercelInviteUserEmailProps}, EmailSignIn from './vercel-invite-user'
+import { render } from "react-email";
+import EmailSignIn, { type VercelInviteUserEmailProps } from "./vercel-invite-user";
 
 export async function EmailSignInHtml(props: VercelInviteUserEmailProps) {
-    return await render(<EmailSignIn {...props} />)
+  return await render(<EmailSignIn {...props} />);
 }

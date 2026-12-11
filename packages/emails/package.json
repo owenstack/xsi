@@ -6,9 +6,9 @@
     ".": "./src/index.tsx"
   },
   "scripts": {
-    "build": "email build",
-    "dev": "email dev",
-    "export": "email export"
+    "build": "email build --dir ./src",
+    "dev": "email dev --dir ./src",
+    "export": "email export --dir ./src"
   },
   "dependencies": {
     "react-email": "6.11.19",
