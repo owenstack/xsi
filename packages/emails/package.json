@@ -11,9 +11,10 @@
     "export": "email export --dir ./src"
   },
   "dependencies": {
-    "react-email": "6.11.19",
+    "react": "19.2.4",
     "react-dom": "19.2.4",
-    "react": "19.2.4"
+    "react-email": "6.11.19",
+    "resend": "^6.43.2"
   },
   "devDependencies": {
     "@react-email/ui": "6.11.19",
