@@ -1,15 +1,13 @@
-import node from "@astrojs/node";
-import { defineConfig } from "astro/config";
 import { satteri } from "@astrojs/markdown-satteri";
-import cloudflare from "@astrojs/cloudflare";
+import { defineConfig } from "astro/config";
+
+// The Cloudflare adapter is injected by Alchemy at deploy time, and Alchemy
+// rejects a config that declares its own adapter. Standalone builds (`bun run
+// build`) therefore use `astro.config.build.mjs`, which adds the Node adapter.
+// Astro's dev server does not need an adapter.
 // https://astro.build/config
-export default defineConfig(({ command }) => ({
+export default defineConfig({
   output: "server",
-  // The Cloudflare adapter is injected by Alchemy at deploy time; the Node
-  // adapter keeps standalone `astro build`/`astro preview` working locally.
-  // Astro's dev server does not need an adapter, and Alchemy rejects a
-  // user-declared adapter because it supplies its own Cloudflare adapter.
-  adapter: command === "dev" ? node({ mode: "standalone" }) : cloudflare(),
   image: {
     layout: "constrained",
     responsiveStyles: true,
@@ -19,4 +17,4 @@ export default defineConfig(({ command }) => ({
   },
   integrations: [],
   devToolbar: { enabled: false },
-}));
+});

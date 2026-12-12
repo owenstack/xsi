@@ -12,6 +12,7 @@ import {
 } from "@xsi/ui/components/field";
 import { Input } from "@xsi/ui/components/input";
 import { Button } from "@xsi/ui/components/button";
+import { Logo } from "@/components/logo";
 
 const searchSchema = z.object({
   next: z.string().catch("/"),
@@ -66,6 +67,10 @@ function RouteComponent() {
           }}
           className="flex flex-col gap-6 w-full"
         >
+          <div className="flex flex-col gap-4">
+            <Logo role="user" wordmark />
+            <h1 className="font-semibold text-lg">Welcome back</h1>
+          </div>
           <FieldGroup>
             <form.Field name="email">
               {(field) => {
