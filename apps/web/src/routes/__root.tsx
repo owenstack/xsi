@@ -9,7 +9,7 @@ import { Toaster } from "@xsi/ui/components/sonner";
 import { useState } from "react";
 import { ThemeProvider } from "@/components/theme-provider";
 import { link, orpc } from "@/utils/orpc";
-import {TooltipProvider} from '@xsi/ui/components/tooltip'
+import { TooltipProvider } from "@xsi/ui/components/tooltip";
 import "../index.css";
 
 export interface RouterAppContext {
@@ -52,10 +52,10 @@ function RootComponent() {
         storageKey="vite-ui-theme"
       >
         <TooltipProvider>
-        <div className="grid grid-rows-[auto_1fr] h-svh">
-          <Outlet />
-        </div>
-        <Toaster richColors />
+          <div className="grid grid-rows-[auto_1fr] h-svh">
+            <Outlet />
+          </div>
+          <Toaster richColors />
         </TooltipProvider>
       </ThemeProvider>
       <TanStackRouterDevtools position="bottom-left" />

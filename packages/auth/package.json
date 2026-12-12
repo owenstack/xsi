@@ -13,10 +13,10 @@
     "@better-auth/core": "1.7.30",
     "@better-auth/drizzle-adapter": "1.7.30",
     "@xsi/db": "workspace:*",
+    "@xsi/emails": "workspace:*",
     "better-auth": "catalog:",
     "drizzle-orm": "catalog:",
-    "zod": "catalog:",
-    "@xsi/emails": "workspace:*"
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@xsi/config": "workspace:*",

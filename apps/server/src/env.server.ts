@@ -1,3 +1,4 @@
+// oxlint-disable typescript/triple-slash-reference
 /// <reference types="@cloudflare/workers-types" />
 /// <reference path="../cloudflare-env.d.ts" />
 // For Cloudflare Workers, env is accessed via cloudflare:workers module

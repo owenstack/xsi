@@ -67,5 +67,3 @@ jobs:
       - name: Deploy production stage
         working-directory: packages/infra
         run: bunx alchemy deploy --stage production --yes
-
-        
