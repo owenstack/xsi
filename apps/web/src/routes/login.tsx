@@ -3,6 +3,9 @@ import {z} from 'zod'
 import {useForm} from '@tanstack/react-form'
 import {toast} from 'sonner'
 import {signIn} from '@/lib/auth-client'
+import {Field, FieldError, FieldLabel, FieldGroup, FieldDescription} from '@xsi/ui/components/field'
+import { Input } from '@xsi/ui/components/input'
+import {Button} from '@xsi/ui/components/button'
 
 const searchSchema = z.object({
     next: z.string().catch('/'),
@@ -27,7 +30,7 @@ function RouteComponent() {
         },
         onSubmit: async ({value}) => {
             const {email} = value
-            toast.promise(signIn.magicLink({email, callbackURL: next}), {
+            toast.promise(signIn.magicLink({email, callbackURL: `${window.location.origin}${next}`}), {
                 loading: 'Sending magic link...',
                 success: res => {
                     if (res.error) {
@@ -47,5 +50,36 @@ function RouteComponent() {
         }
     })
     const {next} = Route.useSearch()
-  return <div>Hello "/login"!</div>
+  return <div className='flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10'>
+    <div className='flex w-full max-w-md'>
+        <form onSubmit={e => {
+            e.preventDefault()
+            form.handleSubmit()
+        }} className='flex flex-col gap-6 w-full'>
+            <FieldGroup>
+            <form.Field name='email'>
+                {field => {
+                    const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid
+                    return (
+                        <Field data-invalid={isInvalid}>
+                            <FieldLabel>Email address</FieldLabel>
+                            <Input id={field.name} name={field.name} required type='email' autoComplete='email' onBlur={field.handleBlur} onChange={e => field.handleChange(e.target.value)} placeholder='you@example.com' />
+                            {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                        </Field>
+                    )
+                }}
+            </form.Field>
+            <form.Subscribe selector={state => state.isSubmitting}>
+                {isSubmitting => <Button type='submit' disabled={isSubmitting}>
+                    {isSubmitting ? 'Sending magic link...' : 'Send magic link'}
+                    </Button>}
+            </form.Subscribe>
+            </FieldGroup>
+             <FieldDescription className="px-6 text-center">
+        By clicking continue, you agree to our <a href="#">Terms of Service</a>{" "}
+        and <a href="#">Privacy Policy</a>.
+      </FieldDescription>
+        </form>
+    </div>
+  </div>
 }

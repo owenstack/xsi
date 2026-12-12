@@ -2,7 +2,7 @@ import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import type { Database } from "@xsi/db";
 import * as schema from "@xsi/db/schema/auth";
 import { betterAuth } from "better-auth";
-import {organization, magicLink} from 'better-auth/plugins'
+import {organization, magicLink, admin} from 'better-auth/plugins'
 import {sendMagicLink} from '@xsi/emails'
 
 export type AuthConfig = {
@@ -32,7 +32,7 @@ export function createAuth(
         httpOnly: true,
       },
     },
-    plugins: [organization(), magicLink({
+    plugins: [organization(), admin(), magicLink({
       sendMagicLink: async ({email, url}) => {
         await sendMagicLink({
           apiKey: env.RESEND_API_KEY,
