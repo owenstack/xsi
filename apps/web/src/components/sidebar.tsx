@@ -1,6 +1,6 @@
 import {Sidebar, SidebarMenu, SidebarMenuItem, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenuButton, SidebarGroup, useSidebar} from '@xsi/ui/components/sidebar'
 import {Logo} from '@/components/logo'
-import {sidebarItems} from '@/lib/constants'
+import {sidebarItems, type UserRole} from '@/lib/constants'
 import {Link, useNavigate} from '@tanstack/react-router'
 import {useSession, signOut} from '@/lib/auth-client'
 import {DropdownMenu, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuLabel, DropdownMenuContent, DropdownMenuSeparator, DropdownMenuGroup} from '@xsi/ui/components/dropdown-menu'
@@ -9,11 +9,11 @@ import {getInitials} from '@xsi/ui/lib/utils'
 import { ChevronsUpDown, LogOut } from 'lucide-react'
 import {toast} from 'sonner'
 
-export function AppSidebar({orgSlug, role}: {orgSlug?: string, role: 'admin' | 'user'}) {
+export function AppSidebar({orgSlug, role}: {orgSlug?: string, role: UserRole}) {
     const {data} = useSession()
     const {isMobile} = useSidebar()
     const navigate = useNavigate()
-    const next = role === 'admin' ? '/admin' : orgSlug ? `/${orgSlug}` : '/'
+    const next = orgSlug ? `/${orgSlug}` : role === 'admin' ? '/admin' : '/'
     const handleSignOut = async () => {
         toast.promise(signOut(), {
             loading: 'Signing out...',
@@ -52,11 +52,11 @@ export function AppSidebar({orgSlug, role}: {orgSlug?: string, role: 'admin' | '
             <SidebarContent>
                 <SidebarGroup>
                     <SidebarMenu>
-                        {sidebarItems(role, orgSlug).map((item) => (
+                        {sidebarItems({ role, orgSlug }).map((item) => (
                             <SidebarMenuItem key={item.label}>
                                 <SidebarMenuButton tooltip={item.label} render={
-                                    <Link to={item.href as string} className="flex items-center gap-2">
-                                    {item.icon && <item.icon className="size-4" />}
+                                    <Link {...item.link} className="flex items-center gap-2">
+                                    <item.icon className="size-4" />
                                     <span>{item.label}</span>
                                     </Link>
                                 }/>

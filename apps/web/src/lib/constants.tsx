@@ -1,35 +1,68 @@
-import { LucideIcon, LayoutDashboard, TagPlus, ShoppingCartPlus } from "lucide-react";
+import { linkOptions } from "@tanstack/react-router";
+import {
+  BuildingComplex,
+  LayoutDashboard,
+  ShoppingCartPlus,
+  TagPlus,
+  Users,
+} from "lucide-react";
 
-interface SidebarItem {
-  href: `/${string}`;
-  label: string;
-  icon?: LucideIcon;
-}
+export type UserRole = "admin" | "user";
 
-export const sidebarItems = ( role: 'admin' | 'user', orgSlug?: string,): SidebarItem[] => {
-    if (orgSlug) return [
-        {
-            href: `/${orgSlug}`,
-            label: "Overview",
-            icon: LayoutDashboard,
-        },
-        {
-            href: `/${orgSlug}/sell`,
-            label: 'Sell',
-            icon: TagPlus
-        },
-        {
-            href: `/${orgSlug}/buy`,
-            label: 'Buy',
-            icon: ShoppingCartPlus
-        }
-    ]
-   if (role === 'admin') return [
+const orgSidebarItems = (orgSlug: string) => [
   {
-    href: "/admin",
-    label: "Dashboard",
+    label: "Overview",
     icon: LayoutDashboard,
+    link: linkOptions({ to: "/$slug", params: { slug: orgSlug } }),
+  },
+  {
+    label: "Sell",
+    icon: TagPlus,
+    link: linkOptions({ to: "/$slug/sell", params: { slug: orgSlug } }),
+  },
+  {
+    label: "Buy",
+    icon: ShoppingCartPlus,
+    link: linkOptions({ to: "/$slug/buy", params: { slug: orgSlug } }),
   },
 ];
-return []
+
+const adminSidebarItems = [
+  {
+    label: "Dashboard",
+    icon: LayoutDashboard,
+    link: linkOptions({ to: "/admin" }),
+  },
+  {
+    label: "Users",
+    icon: Users,
+    link: linkOptions({ to: "/admin/users" }),
+  },
+  {
+    label: "Organizations",
+    icon: BuildingComplex,
+    link: linkOptions({ to: "/admin/orgs" }),
+  },
+];
+
+export type SidebarItem =
+  | ReturnType<typeof orgSidebarItems>[number]
+  | (typeof adminSidebarItems)[number];
+
+export interface SidebarItemsOptions {
+  /** The active organization. When present it takes precedence over `role`. */
+  orgSlug?: string;
+  role: UserRole;
+}
+
+export function sidebarItems({ orgSlug, role }: SidebarItemsOptions): SidebarItem[] {
+  if (orgSlug) {
+    return orgSidebarItems(orgSlug);
+  }
+
+  if (role === "admin") {
+    return adminSidebarItems;
+  }
+
+  return [];
 }

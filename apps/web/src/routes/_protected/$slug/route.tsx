@@ -1,5 +1,8 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { organization } from "@/lib/auth-client";
+import {Header} from '@/components/header'
+import {AppSidebar} from '@/components/sidebar'
+import {SidebarProvider, SidebarInset} from '@xsi/ui/components/sidebar'
 
 export const Route = createFileRoute("/_protected/$slug")({
   component: RouteComponent,
@@ -29,5 +32,15 @@ export const Route = createFileRoute("/_protected/$slug")({
 });
 
 function RouteComponent() {
-  return <div>Hello "/_protected/$slug"!</div>;
+  const {organization} = Route.useRouteContext()
+  return (
+    <SidebarProvider>
+      <AppSidebar role='user' orgSlug={organization.slug} />
+      <SidebarInset>
+        <Header />
+        <div className='flex flex-1 flex-col gap-4 p-4'>
+        <Outlet /></div>
+      </SidebarInset>
+    </SidebarProvider>
+  )
 }
